@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delicious Hostels – Tesano, Accra</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --deep: #1A0A00;
+    --warm: #3D1F00;
+    --cream: #FDF6EC;
+    --rust: #C0392B;
+    --green: #27AE60;
+    --sky: #2980B9;
+    --soft: #F9EFE0;
+    --text: #2C1810;
+    --muted: #7A5C44;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26,10,0,0.95);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: #fff; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: #fff; text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-book {
+    background: var(--gold);
+    color: var(--deep) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600 !important;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 25px; height: 2px; background: #fff; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; position: relative;
+    background: linear-gradient(135deg, #1A0A00 0%, #3D1F00 40%, #6B3A1F 70%, #2C1810 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(212,160,23,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(192,57,43,0.1) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image: repeating-linear-gradient(
+      45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%
+    );
+    background-size: 30px 30px;
+  }
+  .hero-content {
+    position: relative; text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1s ease forwards;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; line-height: 1;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(255,255,255,0.7);
+    font-weight: 300; letter-spacing: 2px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 0.9rem 2.5rem; border-radius: 50px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,160,23,0.4); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    padding: 0.9rem 2.5rem; border-radius: 50px;
+    font-weight: 600; font-size: 1rem;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 2px;
+    animation: bounce 2s infinite;
+    text-align: center;
+  }
+  .hero-scroll::after {
+    content: ''; display: block; margin: 0.5rem auto;
+    width: 1px; height: 40px; background: rgba(255,255,255,0.3);
+  }
+
+  /* ── SECTION GENERAL ── */
+  section { padding: 6rem 5%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900; line-height: 1.15;
+    margin-bottom: 1rem; color: var(--deep);
+  }
+  .section-desc { color: var(--muted); max-width: 600px; line-height: 1.8; font-size: 1.05rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--deep); }
+  #about .section-title { color: #fff; }
+  #about .section-desc { color: rgba(255,255,255,0.6); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .about-visual {
+    position: relative; height: 500px;
+  }
+  .about-img-main {
+    width: 80%; height: 380px;
+    background: linear-gradient(135deg, #3D1F00, #6B3A1F);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-img-accent {
+    position: absolute; bottom: 0; right: 0;
+    width: 55%; height: 220px;
+    background: linear-gradient(135deg, var(--gold), #E8B84B);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .about-img-accent .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: var(--deep); line-height: 1;
+  }
+  .about-img-accent p { color: var(--deep); font-size: 0.85rem; font-weight: 600; }
+  .about-text { padding: 2rem 0; }
+  .about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .stat-box { text-align: center; }
+  .stat-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--gold);
+  }
+  .stat-box p { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.2rem; }
+  .room-photo {
+    width: 100%; height: 100%; object-fit: cover;
+    background: linear-gradient(135deg, #5D3A1A, #8B5E3C);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.3); font-size: 3rem;
+  }
+
+  /* ── AMENITIES ── */
+  #amenities { background: var(--soft); }
+  .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; max-width: 1200px; }
+  .amenity-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .amenity-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .amenity-card:hover::before { transform: scaleX(1); }
+  .amenity-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); border-color: var(--gold); }
+  .amenity-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .amenity-card h3 { font-weight: 700; margin-bottom: 0.4rem; color: var(--deep); }
+  .amenity-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── ROOMS ── */
+  #rooms { background: var(--cream); }
+  .rooms-intro { max-width: 1200px; margin: 0 auto; }
+  .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .room-card {
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s;
+    background: #fff;
+  }
+  .room-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+  .room-img {
+    height: 200px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    overflow: hidden;
+  }
+  .room-img-1 { background: linear-gradient(135deg, #2C3E50, #3498DB); }
+  .room-img-2 { background: linear-gradient(135deg, #1A0A00, #6B3A1F); }
+  .room-img-3 { background: linear-gradient(135deg, #2D572C, #27AE60); }
+  .room-img-4 { background: linear-gradient(135deg, #6B2737, #C0392B); }
+  .room-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold); color: var(--deep);
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .room-info { padding: 1.5rem; }
+  .room-info h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .room-info p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1rem; line-height: 1.6; }
+  .room-features { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tag {
+    background: var(--soft); color: var(--muted);
+    padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.75rem;
+  }
+  .room-price { display: flex; align-items: center; justify-content: space-between; }
+  .room-price strong { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--deep); }
+  .room-price span { color: var(--muted); font-size: 0.8rem; }
+  .btn-book {
+    background: var(--deep);
+    color: #fff; border: none; border-radius: 30px;
+    padding: 0.6rem 1.4rem; font-weight: 600; cursor: pointer;
+    transition: all 0.3s; font-size: 0.85rem;
+  }
+  .btn-book:hover { background: var(--gold); color: var(--deep); }
+  .rooms-note {
+    background: linear-gradient(135deg, var(--deep), var(--warm));
+    color: #fff; border-radius: 20px;
+    padding: 2rem; margin-top: 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    max-width: 1200px; margin-top: 2rem;
+  }
+  .rooms-note .note-icon { font-size: 2.5rem; }
+  .rooms-note h4 { margin-bottom: 0.3rem; color: var(--gold); }
+  .rooms-note p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+  /* ── PAYMENT SECTION ── */
+  #payment { background: linear-gradient(135deg, #1A0A00 0%, #3D1F00 100%); }
+  #payment .section-title { color: #fff; }
+  #payment .section-label { color: var(--gold-light); }
+  .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1200px; margin: 3rem auto 0; }
+  .payment-info h3 { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem; }
+  .bank-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 20px; padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .bank-card .bank-logo { font-size: 2rem; margin-bottom: 0.5rem; }
+  .bank-card h4 { color: #fff; margin-bottom: 0.3rem; }
+  .bank-card .acc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--gold); letter-spacing: 2px;
+    margin: 0.5rem 0;
+  }
+  .bank-card p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+  .payment-steps { margin-top: 1.5rem; }
+  .step { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold); color: var(--deep);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .step p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6; padding-top: 0.3rem; }
+  .step strong { color: #fff; }
+
+  /* ── BOOKING FORM ── */
+  #booking { background: var(--soft); }
+  .booking-container { max-width: 900px; margin: 0 auto; }
+  .form-card {
+    background: #fff;
+    border-radius: 30px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-weight: 600; font-size: 0.875rem; color: var(--deep); }
+  input, select, textarea {
+    border: 2px solid #E8DDD0;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: var(--text);
+    background: var(--cream);
+    transition: all 0.3s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--gold);
+    background: #fff; box-shadow: 0 0 0 3px rgba(212,160,23,0.15);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  .upload-zone {
+    border: 2px dashed #E8DDD0;
+    border-radius: 12px; padding: 2rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.3s; background: var(--cream);
+    position: relative;
+  }
+  .upload-zone:hover { border-color: var(--gold); background: #FFF8ED; }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    width: 100%; height: 100%; border: none; background: none;
+  }
+  .upload-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .upload-zone p { color: var(--muted); font-size: 0.875rem; }
+  .upload-zone strong { color: var(--gold); }
+  .upload-preview { display: none; margin-top: 0.5rem; color: var(--green); font-size: 0.85rem; font-weight: 600; }
+  .form-submit {
+    background: linear-gradient(135deg, var(--deep), var(--warm));
+    color: #fff; border: none; border-radius: 50px;
+    padding: 1.1rem 3rem; font-size: 1.1rem; font-weight: 700;
+    cursor: pointer; width: 100%; margin-top: 1rem;
+    transition: all 0.3s; letter-spacing: 0.5px;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(26,10,0,0.3); }
+  .whatsapp-note {
+    background: #e7f7f0; border-radius: 12px; padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-top: 1rem; color: #1A6640; font-size: 0.875rem;
+  }
+  .whatsapp-note span { font-size: 1.4rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--deep); }
+  #contact .section-title { color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin-top: 3rem; }
+  .contact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,160,23,0.2);
+    border-radius: 20px; padding: 2rem;
+    text-align: center; transition: all 0.3s;
+  }
+  .contact-card:hover { border-color: var(--gold); background: rgba(212,160,23,0.05); }
+  .contact-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .contact-card h3 { color: var(--gold); margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+  .contact-card p, .contact-card a { color: rgba(255,255,255,0.7); text-decoration: none; line-height: 1.8; }
+  .contact-card a:hover { color: var(--gold); }
+
+  /* ── MAP PLACEHOLDER ── */
+  .map-placeholder {
+    width: 100%; height: 300px;
+    background: linear-gradient(135deg, #2C3E50, #3D5A72);
+    border-radius: 20px; margin-top: 3rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem; color: rgba(255,255,255,0.6);
+    max-width: 1200px;
+  }
+  .map-placeholder .map-icon { font-size: 3rem; }
+  .map-link {
+    color: var(--gold); text-decoration: none; font-weight: 600;
+    border: 1px solid var(--gold); padding: 0.5rem 1.5rem; border-radius: 30px;
+    transition: all 0.3s;
+  }
+  .map-link:hover { background: var(--gold); color: var(--deep); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0500;
+    padding: 3rem 5%;
+    text-align: center;
+    border-top: 2px solid rgba(212,160,23,0.2);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.85rem; margin: 0.3rem 0; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    padding: 1rem;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal {
+    background: #fff; border-radius: 24px;
+    padding: 2.5rem; max-width: 500px; width: 100%;
+    transform: scale(0.9); transition: transform 0.3s;
+    position: relative; max-height: 90vh; overflow-y: auto;
+  }
+  .modal-overlay.active .modal { transform: scale(1); }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.5rem;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);
+  }
+  .modal-icon { font-size: 3rem; text-align: center; margin-bottom: 1rem; }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; text-align: center; margin-bottom: 0.5rem; }
+  .modal p { text-align: center; color: var(--muted); margin-bottom: 1.5rem; }
+  .modal .whatsapp-btn {
+    background: #25D366; color: #fff; border: none;
+    border-radius: 50px; padding: 1rem 2rem; font-size: 1rem; font-weight: 700;
+    cursor: pointer; width: 100%; display: flex; align-items: center;
+    justify-content: center; gap: 0.5rem; margin-bottom: 0.8rem; transition: all 0.3s;
+  }
+  .modal .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .modal .dismiss-btn {
+    background: var(--soft); color: var(--muted); border: none;
+    border-radius: 50px; padding: 0.8rem 2rem; font-size: 0.9rem;
+    cursor: pointer; width: 100%; transition: all 0.3s;
+  }
+  .booking-summary { background: var(--soft); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .booking-summary .row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #E8DDD0; }
+  .booking-summary .row:last-child { border: none; }
+  .booking-summary .row span:first-child { color: var(--muted); font-size: 0.85rem; }
+  .booking-summary .row span:last-child { font-weight: 600; font-size: 0.9rem; color: var(--deep); }
+
+  /* ── NOTIFICATIONS TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 10000;
+    background: var(--deep); color: #fff;
+    padding: 1rem 1.5rem; border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: translateY(100px); opacity: 0; transition: all 0.4s;
+    max-width: 350px; display: flex; align-items: center; gap: 0.8rem;
+    border-left: 4px solid var(--gold);
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast .toast-icon { font-size: 1.5rem; }
+
+  /* ── FLOATING WHATSAPP ── */
+  .float-wa {
+    position: fixed; bottom: 2rem; left: 2rem; z-index: 999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+    transition: all 0.3s; animation: pulse 2s infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 40px rgba(37,211,102,0.7); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .payment-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-visual { height: 280px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 1.5rem; }
+    nav { padding: 0 4%; }
+    section { padding: 4rem 4%; }
+    .rooms-note { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/233201517297" target="_blank" class="float-wa" title="Chat on WhatsApp">💬</a>
+
+<!-- TOAST -->
+<div id="toast"><span class="toast-icon">✅</span><span id="toast-msg">Booking submitted!</span></div>
+
+<!-- BOOKING CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon">🎉</div>
+    <h2>Booking Request Ready!</h2>
+    <p>Your booking details are ready. Click below to send them directly to us on WhatsApp, or we'll follow up shortly.</p>
+    <div class="booking-summary" id="bookingSummary"></div>
+    <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+      <span>💬</span> Send via WhatsApp
+    </button>
+    <button class="dismiss-btn" onclick="closeModal()">I'll contact you later</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">Delicious<span>Hostels</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#payment">Payment</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Tesano, Accra · Ghana</div>
+    <h1 class="hero-title">Delicious<br><span>Hostels</span></h1>
+    <p class="hero-subtitle">Your Comfortable Home Away From Home</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">🏨 Book a Room</a>
+      <a href="#rooms" class="btn-outline">Explore Rooms</a>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-main">
+        <div class="room-photo">🏠</div>
+      </div>
+      <div class="about-img-accent">
+        <div class="big-num">304</div>
+        <p>Total Rooms</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">About Us</p>
+      <h2 class="section-title">Where Comfort<br>Meets Affordability</h2>
+      <p class="section-desc">
+        Delicious Hostels is a premium student and traveller hostel located in the heart of Tesano, Accra. We offer a wide range of room configurations — from cosy double rooms to shared five-person suites — all designed with your comfort in mind.
+      </p>
+      <p class="section-desc" style="margin-top:1rem;">
+        With 24/7 electricity, clean water, comfortable beds, and top-tier amenities, we make sure your stay is always <em>delicious</em>.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box"><div class="num">24/7</div><p>Electricity & Water</p></div>
+        <div class="stat-box"><div class="num">2–5</div><p>Persons Per Room</p></div>
+        <div class="stat-box"><div class="num">304</div><p>Available Rooms</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AMENITIES ══════════════ -->
+<section id="amenities">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">World-Class Amenities</h2>
+  <p class="section-desc">Everything you need for a comfortable, productive stay in Accra.</p>
+  <div class="amenities-grid">
+    <div class="amenity-card">
+      <div class="amenity-icon">⚡</div>
+      <h3>24/7 Electricity</h3>
+      <p>Reliable power supply round the clock. No interruptions, no worries.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">💧</div>
+      <h3>Running Water</h3>
+      <p>Clean, constant water supply available at all times throughout the facility.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">🛏️</div>
+      <h3>Comfortable Beds</h3>
+      <p>Quality mattresses and bedding for a restful night's sleep every time.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">👕</div>
+      <h3>Drying Lines</h3>
+      <p>Dedicated laundry drying spaces provided for each room.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">🗄️</div>
+      <h3>Personal Cupboards</h3>
+      <p>Lockable storage space for each resident to keep belongings secure.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">🚿</div>
+      <h3>Clean Washrooms</h3>
+      <p>Hygienic, regularly cleaned bathrooms and toilet facilities.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">📍</div>
+      <h3>Prime Location</h3>
+      <p>Centrally located in Tesano — easy access to markets, schools & transport.</p>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon">🔒</div>
+      <h3>Secure Environment</h3>
+      <p>Safe and well-managed premises for the peace of mind of all residents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ROOMS ══════════════ -->
+<section id="rooms">
+  <div class="rooms-intro">
+    <p class="section-label">Room Types</p>
+    <h2 class="section-title">Choose Your Perfect Room</h2>
+    <p class="section-desc">Rooms numbered 1000–1303 (Block 1) and 2000–2310 (Block 2). Pick what suits your group and budget.</p>
+    <div class="rooms-grid">
+
+      <div class="room-card">
+        <div class="room-img room-img-1">
+          🛏️
+          <div class="room-badge">Block 1 & 2</div>
+        </div>
+        <div class="room-info">
+          <h3>Double Room (2-Person)</h3>
+          <p>A private, cosy room shared between two occupants. Ideal for pairs who value their own space.</p>
+          <div class="room-features">
+            <span class="tag">2 beds</span>
+            <span class="tag">Cupboard</span>
+            <span class="tag">Shared bath</span>
+          </div>
+          <div class="room-price">
+            <div><strong>Budget-Friendly</strong><br><span>Per person / semester</span></div>
+            <button class="btn-book" onclick="prefillRoom('Double Room (2-Person)')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-img room-img-2">
+          🏠
+          <div class="room-badge">Most Popular</div>
+        </div>
+        <div class="room-info">
+          <h3>Triple Room (3-Person)</h3>
+          <p>Spacious three-bed room perfect for friends or study groups. Great social atmosphere.</p>
+          <div class="room-features">
+            <span class="tag">3 beds</span>
+            <span class="tag">Cupboard</span>
+            <span class="tag">Drying line</span>
+          </div>
+          <div class="room-price">
+            <div><strong>Value Pick</strong><br><span>Per person / semester</span></div>
+            <button class="btn-book" onclick="prefillRoom('Triple Room (3-Person)')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-img room-img-3">
+          👥
+          <div class="room-badge">Block 1 & 2</div>
+        </div>
+        <div class="room-info">
+          <h3>Quad Room (4-Person)</h3>
+          <p>A vibrant four-bed shared room with ample space for four occupants.</p>
+          <div class="room-features">
+            <span class="tag">4 beds</span>
+            <span class="tag">Storage</span>
+            <span class="tag">Clean bath</span>
+          </div>
+          <div class="room-price">
+            <div><strong>Group Deal</strong><br><span>Per person / semester</span></div>
+            <button class="btn-book" onclick="prefillRoom('Quad Room (4-Person)')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-img room-img-4">
+          🏘️
+          <div class="room-badge">Best Value</div>
+        </div>
+        <div class="room-info">
+          <h3>Quint Room (5-Person)</h3>
+          <p>Our most affordable option — a five-bed shared room packed with community spirit.</p>
+          <div class="room-features">
+            <span class="tag">5 beds</span>
+            <span class="tag">Cupboards</span>
+            <span class="tag">Drying line</span>
+          </div>
+          <div class="room-price">
+            <div><strong>Most Affordable</strong><br><span>Per person / semester</span></div>
+            <button class="btn-book" onclick="prefillRoom('Quint Room (5-Person)')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rooms-note">
+      <div class="note-icon">📋</div>
+      <div>
+        <h4>Room Numbering Guide</h4>
+        <p><strong>Block 1:</strong> Rooms 1000 – 1303 &nbsp;|&nbsp; <strong>Block 2:</strong> Rooms 2000 – 2310. Contact us to check availability for a specific room number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PAYMENT ══════════════ -->
+<section id="payment">
+  <p class="section-label">How to Pay</p>
+  <h2 class="section-title" style="color:#fff;">Simple & Secure Payments</h2>
+  <div class="payment-grid">
+    <div class="payment-info">
+      <div class="bank-card">
+        <div class="bank-logo">🏦</div>
+        <h4>Société Générale Bank Ghana</h4>
+        <div class="acc-num">6000 2628 0086</div>
+        <p>Account Name: <strong style="color:rgba(255,255,255,0.8)">Delicious Hostels</strong></p>
+        <p style="margin-top:0.5rem; color:rgba(255,255,255,0.4); font-size:0.8rem;">
+          ⚠️ We accept payments ONLY through this bank account. Beware of fraud.
+        </p>
+      </div>
+      <div class="payment-steps">
+        <h3 style="color:var(--gold); margin-bottom:1rem; font-family:'Playfair Display',serif;">How It Works</h3>
+        <div class="step">
+          <div class="step-num">1</div>
+          <p>Fill in the <strong>booking form</strong> below with your details and room preference.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>Make payment to <strong>Société Générale Bank</strong>, Account: <strong>600026280086</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p><strong>Upload your payment receipt</strong> in the booking form as proof of payment.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <p>Submit your form — it automatically <strong>sends your booking to us on WhatsApp</strong> for confirmation.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <p>We confirm your booking and <strong>assign your room</strong> within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--gold); font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:1.5rem;">Mobile Money</h3>
+      <p style="color:rgba(255,255,255,0.6); margin-bottom:1.5rem; line-height:1.8;">
+        You can also transfer via Mobile Money and bring your receipt or send a screenshot when submitting your form.
+      </p>
+      <div style="display:grid; gap:1rem;">
+        <div class="bank-card" style="display:flex; align-items:center; gap:1rem;">
+          <span style="font-size:2rem;">📱</span>
+          <div>
+            <h4>MTN Mobile Money</h4>
+            <p style="color:rgba(255,255,255,0.5); font-size:0.85rem;">Send to: <strong style="color:#FFC845;">0532794075</strong></p>
+          </div>
+        </div>
+        <div class="bank-card" style="display:flex; align-items:center; gap:1rem;">
+          <span style="font-size:2rem;">📲</span>
+          <div>
+            <h4>Vodafone Cash</h4>
+            <p style="color:rgba(255,255,255,0.5); font-size:0.85rem;">Send to: <strong style="color:#E60000;">Currently not available</strong></p>
+          </div>
+        </div>
+        <div class="bank-card" style="display:flex; align-items:center; gap:1rem;">
+          <span style="font-size:2rem;">💳</span>
+          <div>
+            <h4>AirtelTigo Money</h4>
+            <p style="color:rgba(255,255,255,0.5); font-size:0.85rem;">Currently not available.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bank-card" style="margin-top:1.5rem; background:rgba(39,174,96,0.1); border-color:rgba(39,174,96,0.3);">
+        <p style="color:rgba(255,255,255,0.8); font-size:0.9rem; line-height:1.8;">
+          🔒 <strong style="color:#27AE60;">Secure:</strong> Always upload your payment receipt in the form below. This is your proof of payment and confirms your booking slot.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BOOKING FORM ══════════════ -->
+<section id="booking">
+  <div class="booking-container">
+    <p class="section-label">Make a Reservation</p>
+    <h2 class="section-title">Book Your Room</h2>
+    <p class="section-desc">Fill in your details below. On submission, your booking is automatically sent to us on WhatsApp for instant processing.</p>
+
+    <div class="form-card">
+      <form id="bookingForm" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="fname">Full Name *</label>
+            <input type="text" id="fname" placeholder="e.g. Kofi Mensah" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="e.g. 0201234567" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="roomType">Room Type *</label>
+            <select id="roomType" required>
+              <option value="">Select a room type</option>
+              <option value="Double Room (2-Person)">Double Room – 2 Persons</option>
+              <option value="Triple Room (3-Person)">Triple Room – 3 Persons</option>
+              <option value="Quad Room (4-Person)">Quad Room – 4 Persons</option>
+              <option value="Quint Room (5-Person)">Quint Room – 5 Persons</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="roomNum">Preferred Room Number</label>
+            <input type="text" id="roomNum" placeholder="e.g. 1024 or 2105 (optional)">
+          </div>
+
+          <div class="form-group">
+            <label for="block">Block Preference</label>
+            <select id="block">
+              <option value="No preference">No preference</option>
+              <option value="Block 1 (1000–1303)">Block 1 (Rooms 1000–1303)</option>
+              <option value="Block 2 (2000–2310)">Block 2 (Rooms 2000–2310)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="checkin">Check-in Date *</label>
+            <input type="date" id="checkin" required>
+          </div>
+
+          <div class="form-group">
+            <label for="duration">Duration *</label>
+            <select id="duration" required>
+              <option value="">Select duration</option>
+              <option value="1 month">1 Month</option>
+              <option value="3 months">3 Months</option>
+              <option value="6 months (1 semester)">6 Months (1 Semester)</option>
+              <option value="1 year">1 Year</option>
+              <option value="Other">Other (specify in notes)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="payMethod">Payment Method *</label>
+            <select id="payMethod" required>
+              <option value="">Select payment method</option>
+              <option value="Société Générale Bank Transfer">Société Générale Bank Transfer</option>
+              <option value="MTN Mobile Money">MTN Mobile Money</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+              <option value="AirtelTigo Money">AirtelTigo Money</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transRef">Transaction Reference / Receipt No.</label>
+            <input type="text" id="transRef" placeholder="e.g. GH12345678">
+          </div>
+
+          <div class="form-group full">
+            <label>Upload Payment Receipt *</label>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="receiptFile" accept="image/*,.pdf" onchange="handleFileUpload(event)">
+              <div class="upload-icon">📎</div>
+              <p><strong>Click to upload</strong> or drag & drop here</p>
+              <p>Supports: JPG, PNG, PDF (max 5MB)</p>
+            </div>
+            <div class="upload-preview" id="uploadPreview">✅ File attached successfully</div>
+          </div>
+
+          <div class="form-group full">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" placeholder="Any special requests, allergies, or details about your stay..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="whatsapp-note">
+          <span>💬</span>
+          <p>After submitting, <strong>WhatsApp will open automatically</strong> with your booking details sent to <strong>0532794075</strong>. Please press Send to complete your booking request.</p>
+        </div>
+
+        <button type="submit" class="form-submit">
+          📋 Submit Booking Request
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Contact Us</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📞</div>
+      <h3>Call Us</h3>
+      <p>
+        <a href="tel:+233201517297">0532 794 075</a><br>
+        <a href="tel:+233532794075">0532 794 075</a>
+      </p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">💬</div>]
+      <h3>WhatsApp</h3>
+      <p>
+        <a href="https://wa.me/233532794075" target="_blank">Chat: 0532 794 075 </a><br>
+        <a href="https://wa.me/233532794075" target="_blank">Chat: 0532 794 075</a>
+      </p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <h3>Our Location</h3>
+      <p>Tesano, Accra<br>Greater Accra Region<br>Ghana</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🏦</div>
+      <h3>Bank Details</h3>
+      <p>Société Générale Bank<br><strong style="color:var(--gold);">600026280086</strong><br>Delicious Hostels</p>
+    </div>
+  </div>
+
+  <div class="map-placeholder">
+    <div class="map-icon">🗺️</div>
+    <p>Tesano, Accra — Greater Accra Region, Ghana</p>
+    <a href="https://maps.google.com/?q=Tesano+Accra+Ghana" target="_blank" class="map-link">
+      📍 View on Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">🏨 Delicious Hostels</div>
+  <p>Tesano, Accra · Ghana</p>
+  <p>📞 0201 517 297 &nbsp;|&nbsp; 0532 794 075</p>
+  <p style="margin-top:1rem;">🏦 Société Générale Bank · Account: 600026280086</p>
+  <p style="margin-top:1.5rem; font-size:0.75rem;">© 2025 Delicious Hostels. All rights reserved. Built for comfort, built for you.</p>
+</footer>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+  // ── Database (localStorage) ──
+  function saveBooking(data) {
+    const bookings = JSON.parse(localStorage.getItem('dh_bookings') || '[]');
+    data.id = 'BK' + Date.now();
+    data.timestamp = new Date().toISOString();
+    data.status = 'pending';
+    bookings.push(data);
+    localStorage.setItem('dh_bookings', JSON.stringify(bookings));
+    return data.id;
+  }
+
+  // ── Nav toggle (mobile) ──
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const links = document.querySelector('.nav-links');
+    if (menuOpen) {
+      links.style.cssText = `
+        display:flex; flex-direction:column; position:fixed;
+        top:70px; left:0; right:0; background:rgba(26,10,0,0.98);
+        padding:2rem; gap:1.5rem; z-index:999;
+        border-bottom:2px solid var(--gold);
+      `;
+    } else {
+      links.style.display = 'none';
+    }
+  }
+
+  // ── Prefill room type from card click ──
+  function prefillRoom(type) {
+    document.getElementById('roomType').value = type;
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── File Upload Handler ──
+  function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const preview = document.getElementById('uploadPreview');
+      preview.style.display = 'block';
+      preview.textContent = `✅ "${file.name}" attached (${(file.size / 1024).toFixed(1)} KB)`;
+      document.getElementById('uploadZone').style.borderColor = 'var(--green)';
+    }
+  }
+
+  // ── Form Submit Handler ──
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const fname     = document.getElementById('fname').value.trim();
+    const phone     = document.getElementById('phone').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const roomType  = document.getElementById('roomType').value;
+    const roomNum   = document.getElementById('roomNum').value.trim();
+    const block     = document.getElementById('block').value;
+    const checkin   = document.getElementById('checkin').value;
+    const duration  = document.getElementById('duration').value;
+    const payMethod = document.getElementById('payMethod').value;
+    const transRef  = document.getElementById('transRef').value.trim();
+    const notes     = document.getElementById('notes').value.trim();
+    const fileInput = document.getElementById('receiptFile');
+
+    if (!fileInput.files.length) {
+      showToast('⚠️ Please upload your payment receipt before submitting.', 'warning');
+      return;
+    }
+
+    const bookingData = { fname, phone, email, roomType, roomNum, block, checkin, duration, payMethod, transRef, notes };
+    const bookingId   = saveBooking(bookingData);
+
+    // Build summary HTML for modal
+    const summaryRows = [
+      ['Booking ID',    bookingId],
+      ['Name',          fname],
+      ['Phone',         phone],
+      ['Room Type',     roomType],
+      ['Block / Room',  `${block} · ${roomNum || 'Any available'}`],
+      ['Check-in',      checkin || 'TBD'],
+      ['Duration',      duration],
+      ['Payment',       payMethod],
+      ['Ref / Receipt', transRef || 'N/A'],
+    ];
+    let html = summaryRows.map(([k,v]) =>
+      `<div class="row"><span>${k}</span><span>${v}</span></div>`
+    ).join('');
+    document.getElementById('bookingSummary').innerHTML = html;
+
+    // Store for WhatsApp fn
+    window._currentBooking = { ...bookingData, bookingId };
+
+    // Show modal
+    document.getElementById('confirmModal').classList.add('active');
+    showToast('✅ Booking saved! Please send via WhatsApp to confirm.');
+  }
+
+  // ── Send to WhatsApp ──
+  function sendToWhatsApp() {
+    const b = window._currentBooking;
+    if (!b) return;
+
+    const msg = `
+🏨 *DELICIOUS HOSTELS – BOOKING REQUEST*
+────────────────────────
+📋 *Booking ID:* ${b.bookingId}
+👤 *Name:* ${b.fname}
+📞 *Phone:* ${b.phone}
+📧 *Email:* ${b.email || 'N/A'}
+────────────────────────
+🛏️ *Room Type:* ${b.roomType}
+🏢 *Block:* ${b.block}
+🔢 *Room Number:* ${b.roomNum || 'Any available'}
+📅 *Check-in:* ${b.checkin || 'TBD'}
+⏳ *Duration:* ${b.duration}
+────────────────────────
+💳 *Payment Method:* ${b.payMethod}
+🧾 *Transaction Ref:* ${b.transRef || 'N/A'}
+📎 *Receipt:* Uploaded via form
+────────────────────────
+📝 *Notes:* ${b.notes || 'None'}
+────────────────────────
+Please confirm availability and room assignment. Thank you! 🙏
+    `.trim();
+
+    const encoded = encodeURIComponent(msg);
+    const url = `https://wa.me/233532794075?text=${encoded}`;
+    window.open(url, '_blank');
+
+    closeModal();
+    showToast('🎉 WhatsApp opened! Please tap Send to confirm your booking.');
+
+    // Reset form
+    document.getElementById('bookingForm').reset();
+    document.getElementById('uploadPreview').style.display = 'none';
+    document.getElementById('uploadZone').style.borderColor = '#E8DDD0';
+  }
+
+  // ── Close Modal ──
+  function closeModal() {
+    document.getElementById('confirmModal').classList.remove('active');
+  }
+
+  // ── Toast ──
+  function showToast(msg, type) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 5000);
+  }
+
+  // ── Close modal on overlay click ──
+  document.getElementById('confirmModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── Nav scroll effect ──
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.style.boxShadow = window.scrollY > 50
+      ? '0 4px 30px rgba(0,0,0,0.4)'
+      : 'none';
+  });
+
+  // ── Set min date to today ──
+  document.getElementById('checkin').min = new Date().toISOString().split('T')[0];
+
+  // ── Animate elements on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.amenity-card, .room-card, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
